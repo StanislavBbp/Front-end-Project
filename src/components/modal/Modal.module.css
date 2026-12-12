@@ -1,0 +1,4 @@
+.example { display: flex; align-items: flex-start; gap: 16px; margin: 12px 0 56px; padding: 22px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-surface); }
+.exampleIcon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-text); font-size: 1.6rem; }
+.exampleCopy h2 { margin: 0 0 5px; font-size: 1.1rem; }
+.exampleCopy p { margin: 0; color: var(--text-secondary); }

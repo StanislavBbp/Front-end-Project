@@ -1,0 +1,13 @@
+.card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: var(--shadow-sm); }
+.imageLink { display: block; padding: 12px; background: var(--bg-surface-alt); }
+.image { width: 100%; height: 180px; margin-inline: auto; object-fit: contain; }
+.body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 16px; }
+.metaRow, .footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.category { color: var(--accent); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.rating { color: var(--text-primary); font-size: .85rem; font-weight: 700; }
+.title { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.power, .description { margin: 0; color: var(--text-secondary); font-size: .9rem; }
+.description { line-height: 1.45; }
+.footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+.price { color: var(--text-primary); font-size: 1.15rem; font-weight: 800; }
+.stockBadge { color: var(--text-muted); font-size: .75rem; }
