@@ -1,0 +1,5 @@
+.searchBox { display: flex; flex-direction: column; gap: 6px; }
+.label { color: var(--text-secondary); font-size: .85rem; font-weight: 700; }
+.inputWrap { display: flex; align-items: center; }
+.input { width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface-alt); color: var(--text-primary); }
+.input:disabled { opacity: .75; }

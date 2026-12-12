@@ -1,0 +1,10 @@
+.panel { display: flex; flex-direction: column; gap: 16px; padding: 18px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: var(--shadow-sm); }
+.panelTitle { margin: 0; font-size: 1rem; }
+.categories { display: flex; flex-wrap: wrap; gap: 8px; }
+.catBtn { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-surface-alt); color: var(--text-primary); font-size: .875rem; font-weight: 600; }
+.controlsGrid { display: grid; grid-template-columns: 1fr; align-items: end; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { color: var(--text-secondary); font-size: .85rem; font-weight: 700; }
+.select { display: block; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-secondary); }
+.hint { margin: 0; color: var(--text-muted); font-size: .82rem; }
+@media (min-width: 768px) { .controlsGrid { grid-template-columns: 2fr 1fr; } }

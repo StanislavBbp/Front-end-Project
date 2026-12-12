@@ -1,0 +1,14 @@
+import styles from './ProductCard.module.css';
+
+export function ProductCard({ product, label = 'Образец компонента' }) {
+  return (
+    <article className={styles.card}>
+      <div className={styles.imageLink}><img src={product.image} alt={product.title} width="320" height="240" className={styles.image} loading="lazy" /></div>
+      <div className={styles.body}>
+        <div className={styles.metaRow}><span className={styles.category}>{product.category}</span><span className={styles.rating}>★ {product.rating}</span></div>
+        <h3 className={styles.title}>{product.title}</h3><p className={styles.power}>{product.brand}</p><p className={styles.description}>{product.description}</p>
+        <div className={styles.footer}><span className={styles.price}>{product.price}</span><span className={styles.stockBadge}>{label}</span></div>
+      </div>
+    </article>
+  );
+}

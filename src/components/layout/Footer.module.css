@@ -1,0 +1,4 @@
+.footer { margin-top: auto; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); padding-block: 24px; color: var(--text-secondary); font-size: .9rem; }
+.inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.title { margin: 0; color: var(--text-primary); font-weight: 700; }
+.subtitle { margin: 0; color: var(--text-muted); }
