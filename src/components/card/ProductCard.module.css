@@ -11,3 +11,5 @@
 .footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 .price { color: var(--text-primary); font-size: 1.15rem; font-weight: 800; }
 .stockBadge { color: var(--text-muted); font-size: .75rem; }
+.favoriteButton { padding: 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface-alt); color: var(--text-primary); cursor: pointer; }
+.favoriteButton[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
