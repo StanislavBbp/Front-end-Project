@@ -1,6 +1,8 @@
+import '@testing-library/jest-dom/vitest';
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProductCard } from '../components/card/ProductCard';
 import { FilterPanel } from '../components/filter/FilterPanel';
@@ -78,7 +80,7 @@ describe('side effects and data hooks', () => {
 
 describe('reusable components', () => {
   it('renders product information and favorite action', () => {
-    render(<ProductCard product={products[0]} />);
+    render(<ProductCard product={products[0]} />, { wrapper: MemoryRouter });
     expect(screen.getByRole('heading', { name: products[0].title })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /добавить .* в избранное/i })).toBeInTheDocument();
   });
@@ -118,9 +120,8 @@ describe('catalog interactions', () => {
   it('calls the favorite handler when a product is added to favorites', async () => {
     const user = userEvent.setup();
     const onToggleFavorite = vi.fn();
-    render(<ProductCard product={products[0]} onToggleFavorite={onToggleFavorite} />);
+    render(<ProductCard product={products[0]} onToggleFavorite={onToggleFavorite} />, { wrapper: MemoryRouter });
     await user.click(screen.getByRole('button', { name: /добавить .* в избранное/i }));
     expect(onToggleFavorite).toHaveBeenCalledOnce();
   });
 });
-import '@testing-library/jest-dom/vitest';
