@@ -1,6 +1,9 @@
+import { useFavorites } from '../../context/FavoritesContext';
+import { ThemeToggle } from './ThemeToggle';
 import styles from './Header.module.css';
 
 export function Header({ brand = 'TechHome', tagline = 'Компонентная витрина' }) {
+  const { count } = useFavorites();
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
@@ -12,6 +15,10 @@ export function Header({ brand = 'TechHome', tagline = 'Компонентная
           <a className={styles.navLink} href="#catalog">Каталог компонентов</a>
           <a className={styles.navLink} href="#examples">Примеры</a>
         </nav>
+        <div className={styles.tools}>
+          <span className={styles.favorites} aria-live="polite">♥ Избранное: {count}</span>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
