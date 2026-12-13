@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -6,6 +6,9 @@ import { ProductCard } from '../components/card/ProductCard';
 import { FilterPanel } from '../components/filter/FilterPanel';
 import { Modal } from '../components/modal/Modal';
 import { filterAndSortProducts } from '../utils/catalog';
+import { fetchProducts } from '../services/api';
+import { useDebounce } from '../hooks/useDebounce';
+import { useProducts } from '../hooks/useProducts';
 
 const products = [
   { id: 1, title: 'Холодильник Nord', category: 'Холодильники', brand: 'Nord', price: '60 000 ₽', rating: '4,8', image: '/fridge.svg', description: 'Тихий и вместительный.' },
@@ -25,6 +28,51 @@ describe('filterAndSortProducts', () => {
 
   it('sorts prices ascending', () => {
     expect(filterAndSortProducts(products, { sortBy: 'price-asc' }).map(({ id }) => id)).toEqual([2, 1]);
+  });
+});
+
+describe('side effects and data hooks', () => {
+  it('fetches products from the REST endpoint and parses JSON', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({ ok: true, json: async () => products });
+    vi.stubGlobal('fetch', mockFetch);
+    await expect(fetchProducts()).resolves.toEqual(products);
+    expect(mockFetch).toHaveBeenCalledWith('/api/products', { signal: undefined });
+    vi.unstubAllGlobals();
+  });
+
+  it('moves from error to empty after retrying a failed request', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce({ ok: true, json: async () => [] }));
+    const { result } = renderHook(() => useProducts());
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.status).toBe('empty'));
+    vi.unstubAllGlobals();
+  });
+
+  it('clears the previous debounce timer when the value changes', () => {
+    vi.useFakeTimers();
+    const { result, rerender, unmount } = renderHook(({ value }) => useDebounce(value, 300), { initialProps: { value: 'first' } });
+    rerender({ value: 'second' });
+    act(() => vi.advanceTimersByTime(300));
+    expect(result.current).toBe('second');
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    vi.useRealTimers();
+  });
+
+  it('aborts the in-flight request when the hook unmounts', () => {
+    let requestSignal;
+    vi.stubGlobal('fetch', vi.fn((_url, { signal }) => {
+      requestSignal = signal;
+      return new Promise(() => {});
+    }));
+    const { unmount } = renderHook(() => useProducts());
+    expect(requestSignal.aborted).toBe(false);
+    unmount();
+    expect(requestSignal.aborted).toBe(true);
+    vi.unstubAllGlobals();
   });
 });
 

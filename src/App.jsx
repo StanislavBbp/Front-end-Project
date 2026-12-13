@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useDebounce } from './hooks/useDebounce';
+import { useProducts } from './hooks/useProducts';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { Layout } from './components/layout/Layout';
@@ -9,21 +11,17 @@ import { Modal } from './components/modal/Modal';
 import styles from './App.module.css';
 import { filterAndSortProducts } from './utils/catalog.js';
 
-const sampleProducts = [
-  { id: 1, title: 'Холодильник Nord Frost 340', category: 'Холодильники', brand: 'Nord', price: '64 990 ₽', rating: '4,8', image: '/images/fridge-silver.svg', description: 'Вместительная модель с удобной системой хранения.' },
-  { id: 2, title: 'Стиральная машина Aqua 7', category: 'Стиральные машины', brand: 'Aqua', price: '42 490 ₽', rating: '4,7', image: '/images/washer-white.svg', description: 'Компактная техника для повседневного использования.' },
-  { id: 3, title: 'Кофемашина Aroma One', category: 'Кофемашины', brand: 'Aroma', price: '31 990 ₽', rating: '4,9', image: '/images/coffee-black.svg', description: 'Кофемашина для приготовления напитков дома.' },
-];
-
 export function App() {
+  const { products, status, error, retry } = useProducts();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('Все категории');
   const [sortBy, setSortBy] = useState('popular');
   const [favorites, setFavorites] = useState([]);
-  const categories = [...new Set(sampleProducts.map((product) => product.category))];
+  const debouncedQuery = useDebounce(query);
+  const categories = [...new Set(products.map((product) => product.category))];
   const visibleProducts = useMemo(
-    () => filterAndSortProducts(sampleProducts, { query, category, sortBy, favoritesOnly: false }),
-    [query, category, sortBy],
+    () => filterAndSortProducts(products, { query: debouncedQuery, category, sortBy }),
+    [products, debouncedQuery, category, sortBy],
   );
 
   const toggleFavorite = (productId) => {
@@ -41,8 +39,11 @@ export function App() {
       </section>
       <FilterPanel categories={categories} query={query} onQueryChange={setQuery} category={category} onCategoryChange={setCategory} sortBy={sortBy} onSortChange={setSortBy} />
       <section className={styles.catalog} aria-labelledby="catalog-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Композиция компонентов</p><h2 id="catalog-title">Каталог бытовой техники</h2></div><span className={styles.count} aria-live="polite">Найдено: {visibleProducts.length}</span></div>
-        {visibleProducts.length ? <ProductList products={visibleProducts} renderCard={(product) => <ProductCard product={product} isFavorite={favorites.includes(product.id)} onToggleFavorite={() => toggleFavorite(product.id)} label={favorites.includes(product.id) ? 'В избранном' : 'Добавить в избранное'} />} /> : <p role="status">По вашему запросу ничего не найдено. Измените поиск или категорию.</p>}
+        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Композиция компонентов</p><h2 id="catalog-title">Каталог бытовой техники</h2></div><span className={styles.count} aria-live="polite">{status === 'success' ? `Найдено: ${visibleProducts.length}` : null}</span></div>
+        {status === 'loading' && <p className={styles.status} role="status">Загружаем каталог…</p>}
+        {status === 'error' && <div className={styles.status} role="alert"><p>{error}</p><button type="button" onClick={retry}>Повторить загрузку</button></div>}
+        {status === 'empty' && <p className={styles.status} role="status">Каталог пока пуст.</p>}
+        {status === 'success' && (visibleProducts.length ? <ProductList products={visibleProducts} renderCard={(product) => <ProductCard product={product} isFavorite={favorites.includes(product.id)} onToggleFavorite={() => toggleFavorite(product.id)} label={favorites.includes(product.id) ? 'В избранном' : 'Добавить в избранное'} />} /> : <p role="status">По вашему запросу ничего не найдено. Измените поиск или категорию.</p>)}
       </section>
       <Modal title="Составной компонент" description="Modal получает заголовок и содержимое через props. Здесь он представлен как самостоятельный информационный блок." />
     </Layout>
