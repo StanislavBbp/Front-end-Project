@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ThemeProvider, useTheme } from '../context/ThemeContext';
 import { FavoritesProvider, useFavorites } from '../context/FavoritesContext';
@@ -8,9 +9,11 @@ import { Header } from '../components/layout/Header';
 
 function Providers({ children }) {
   return (
-    <ThemeProvider initialTheme="light">
-      <FavoritesProvider>{children}</FavoritesProvider>
-    </ThemeProvider>
+    <MemoryRouter>
+      <ThemeProvider initialTheme="light">
+        <FavoritesProvider>{children}</FavoritesProvider>
+      </ThemeProvider>
+    </MemoryRouter>
   );
 }
 
@@ -48,6 +51,6 @@ describe('FavoritesContext', () => {
   it('shares the same favourites with every component, e.g. the header counter', () => {
     window.localStorage.setItem('techhome-favorites', JSON.stringify([1, 2]));
     render(<Header />, { wrapper: Providers });
-    expect(screen.getByText('♥ Избранное: 2')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /избранное/i })).toHaveTextContent('2');
   });
 });
