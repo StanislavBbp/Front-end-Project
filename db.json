@@ -1,14 +1,95 @@
 {
   "products": [
-    { "id": 1, "title": "Холодильник Nord Frost 340", "category": "Холодильники", "brand": "Nord", "price": "64 990 ₽", "rating": "4,8", "image": "/images/fridge-1.jpg", "description": "Вместительная модель с удобной системой хранения." },
-    { "id": 2, "title": "Холодильник Polar Twin 420", "category": "Холодильники", "brand": "Polar", "price": "89 990 ₽", "rating": "4,7", "image": "/images/fridge-2.jpg", "description": "Большой семейный холодильник с тихим компрессором." },
-    { "id": 3, "title": "Стиральная машина Aqua 7", "category": "Стиральные машины", "brand": "Aqua", "price": "42 490 ₽", "rating": "4,7", "image": "/images/washer-1.jpg", "description": "Компактная техника для повседневного использования." },
-    { "id": 4, "title": "Стиральная машина Clean Pro 9", "category": "Стиральные машины", "brand": "Clean", "price": "58 990 ₽", "rating": "4,9", "image": "/images/washer-2.jpg", "description": "Тихая стирка и вместительный барабан." },
-    { "id": 5, "title": "Робот-пылесос Cyclone X", "category": "Пылесосы", "brand": "Cyclone", "price": "29 990 ₽", "rating": "4,6", "image": "/images/vacuum-1.jpg", "description": "Автоматическая уборка и станция самоочистки." },
-    { "id": 6, "title": "Робот-пылесос CleanAir Home", "category": "Пылесосы", "brand": "CleanAir", "price": "34 990 ₽", "rating": "4,8", "image": "/images/vacuum-2.jpg", "description": "Умная уборка для чистоты каждый день." },
-    { "id": 7, "title": "Кофемашина Aroma One", "category": "Кофемашины", "brand": "Aroma", "price": "31 990 ₽", "rating": "4,9", "image": "/images/coffee-1.jpg", "description": "Кофемашина для приготовления напитков дома." },
-    { "id": 8, "title": "Кофемашина Barista Touch", "category": "Кофемашины", "brand": "Barista", "price": "48 990 ₽", "rating": "4,8", "image": "/images/coffee-2.jpg", "description": "Эспрессо одним касанием и настраиваемая крепость." },
-    { "id": 9, "title": "Микроволновая печь Heat 20", "category": "Микроволновки", "brand": "Heat", "price": "9 990 ₽", "rating": "4,5", "image": "/images/microwave-1.jpg", "description": "Быстрый разогрев и простое управление." }
+    {
+      "id": 1,
+      "title": "Холодильник Nord Frost 340",
+      "category": "Холодильники",
+      "brand": "Nord",
+      "price": "64 990 ₽",
+      "rating": "4,8",
+      "image": "/images/fridge-product.jpg",
+      "description": "Вместительная модель с удобной системой хранения."
+    },
+    {
+      "id": 2,
+      "title": "Холодильник Polar Twin 420",
+      "category": "Холодильники",
+      "brand": "Polar",
+      "price": "89 990 ₽",
+      "rating": "4,7",
+      "image": "/images/fridge-product.jpg",
+      "description": "Большой семейный холодильник с тихим компрессором."
+    },
+    {
+      "id": 3,
+      "title": "Стиральная машина Aqua 7",
+      "category": "Стиральные машины",
+      "brand": "Aqua",
+      "price": "42 490 ₽",
+      "rating": "4,7",
+      "image": "/images/washer-product.jpg",
+      "description": "Компактная техника для повседневного использования."
+    },
+    {
+      "id": 4,
+      "title": "Стиральная машина Clean Pro 9",
+      "category": "Стиральные машины",
+      "brand": "Clean",
+      "price": "58 990 ₽",
+      "rating": "4,9",
+      "image": "/images/washer-product.jpg",
+      "description": "Тихая стирка и вместительный барабан."
+    },
+    {
+      "id": 5,
+      "title": "Робот-пылесос Cyclone X",
+      "category": "Пылесосы",
+      "brand": "Cyclone",
+      "price": "29 990 ₽",
+      "rating": "4,6",
+      "image": "/images/vacuum-product.jpg",
+      "description": "Автоматическая уборка и станция самоочистки."
+    },
+    {
+      "id": 6,
+      "title": "Робот-пылесос CleanAir Home",
+      "category": "Пылесосы",
+      "brand": "CleanAir",
+      "price": "34 990 ₽",
+      "rating": "4,8",
+      "image": "/images/vacuum-product.jpg",
+      "description": "Умная уборка для чистоты каждый день."
+    },
+    {
+      "id": 7,
+      "title": "Кофемашина Aroma One",
+      "category": "Кофемашины",
+      "brand": "Aroma",
+      "price": "31 990 ₽",
+      "rating": "4,9",
+      "image": "/images/coffee-product.jpg",
+      "description": "Кофемашина для приготовления напитков дома."
+    },
+    {
+      "id": 8,
+      "title": "Кофемашина Barista Touch",
+      "category": "Кофемашины",
+      "brand": "Barista",
+      "price": "48 990 ₽",
+      "rating": "4,8",
+      "image": "/images/coffee-product.jpg",
+      "description": "Эспрессо одним касанием и настраиваемая крепость."
+    },
+    {
+      "id": 9,
+      "title": "Микроволновая печь Heat 20",
+      "category": "Микроволновки",
+      "brand": "Heat",
+      "price": "9 990 ₽",
+      "rating": "4,5",
+      "image": "/images/microwave-product.jpg",
+      "description": "Быстрый разогрев и простое управление."
+    }
   ],
   "feedback": []
 }
