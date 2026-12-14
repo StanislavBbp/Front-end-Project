@@ -7,7 +7,7 @@
       "brand": "Nord",
       "price": "64 990 ₽",
       "rating": "4,8",
-      "image": "/images/fridge-product.jpg",
+      "image": "/images/fridge-1.jpg",
       "description": "Вместительная модель с удобной системой хранения."
     },
     {
@@ -17,7 +17,7 @@
       "brand": "Polar",
       "price": "89 990 ₽",
       "rating": "4,7",
-      "image": "/images/fridge-product.jpg",
+      "image": "/images/fridge-2.webp",
       "description": "Большой семейный холодильник с тихим компрессором."
     },
     {
@@ -27,7 +27,7 @@
       "brand": "Aqua",
       "price": "42 490 ₽",
       "rating": "4,7",
-      "image": "/images/washer-product.jpg",
+      "image": "/images/washer-1.png",
       "description": "Компактная техника для повседневного использования."
     },
     {
@@ -37,7 +37,7 @@
       "brand": "Clean",
       "price": "58 990 ₽",
       "rating": "4,9",
-      "image": "/images/washer-product.jpg",
+      "image": "/images/washer-2.jpg",
       "description": "Тихая стирка и вместительный барабан."
     },
     {
@@ -47,7 +47,7 @@
       "brand": "Cyclone",
       "price": "29 990 ₽",
       "rating": "4,6",
-      "image": "/images/vacuum-product.jpg",
+      "image": "/images/vacuum-1.png",
       "description": "Автоматическая уборка и станция самоочистки."
     },
     {
@@ -57,7 +57,7 @@
       "brand": "CleanAir",
       "price": "34 990 ₽",
       "rating": "4,8",
-      "image": "/images/vacuum-product.jpg",
+      "image": "/images/vacuum-2.png",
       "description": "Умная уборка для чистоты каждый день."
     },
     {
@@ -67,7 +67,7 @@
       "brand": "Aroma",
       "price": "31 990 ₽",
       "rating": "4,9",
-      "image": "/images/coffee-product.jpg",
+      "image": "/images/coffee-1.jpg",
       "description": "Кофемашина для приготовления напитков дома."
     },
     {
@@ -77,7 +77,7 @@
       "brand": "Barista",
       "price": "48 990 ₽",
       "rating": "4,8",
-      "image": "/images/coffee-product.jpg",
+      "image": "/images/coffee-2.jpg",
       "description": "Эспрессо одним касанием и настраиваемая крепость."
     },
     {
@@ -87,7 +87,7 @@
       "brand": "Heat",
       "price": "9 990 ₽",
       "rating": "4,5",
-      "image": "/images/microwave-product.jpg",
+      "image": "/images/microwave-2.png",
       "description": "Быстрый разогрев и простое управление."
     }
   ],

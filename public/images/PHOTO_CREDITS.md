@@ -1,25 +1,17 @@
-﻿# Photo credits
+﻿# Каталожные фото
 
-Product photos are local Wikimedia Commons files so catalog cards remain available offline. The same representative photo is shared by two products in a category.
+У всех девяти карточек разные локальные фотографии современных моделей. Исходные изображения представлены на белом или прозрачном фоне; `object-fit: contain` сохраняет технику целиком.
 
-| Local product image | Photographer / author | Source and license |
+| Товар | Файл | Источник изображения |
 | --- | --- | --- |
-| `fridge-product.jpg` | Matti Blume | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fridge_(2015-11-2720-18-380038~2).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) |
-| `washer-product.jpg` | LGEPR | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LGwashingmachine.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
-| `vacuum-product.jpg` | Tbatb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_Dyson_vacuum_cleaner.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| `coffee-product.jpg` | Abdulla Al Muhairi | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coffee_machine_2022.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| `microwave-product.jpg` | Apoltix | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microwave_oven.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Холодильник Nord Frost 340 | `fridge-1.jpg` | [Samsung Bespoke — Lowe's](https://www.lowes.com/pd/Samsung-Bespoke-30-1-cu-ft-Smart-French-Door-Refrigerator-with-Dual-Ice-Maker-White-Glass-All-Panels-ENERGY-STAR/5013372879) |
+| Холодильник Polar Twin 420 | `fridge-2.webp` | [Samsung Bespoke AI — RC Willey](https://www.rcwilley.com/Appliances/Refrigerators/4-Door/RF23BB860012/120026669/Samsung-Bespoke-AI-23-Cu-Ft-French-Door-Refrigerator-White-Glass-View) |
+| Стиральная машина Aqua 7 | `washer-1.png` | [TCL FP0834WA1](https://www.tcl.com/eu/en/washing-machine/fp0834wa1) |
+| Стиральная машина Clean Pro 9 | `washer-2.jpg` | [LG WFB0914XM](https://www.lg.com/sa/washing-machines/front-load/wfb0914xm/) |
+| Робот-пылесос Cyclone X | `vacuum-1.png` | [Mamibot EXVAC900](https://www.mamibot.com/robot-cleaners) |
+| Робот-пылесос CleanAir Home | `vacuum-2.png` | [Roborock Qrevo](https://techsalesonline.com.au/products/roborock-qrevo-robot-vacuum-with-multifunctional-dock-white) |
+| Кофемашина Aroma One | `coffee-1.jpg` | [De’Longhi Dinamica](https://www.qvc.it/delonghi-ecam35055-macchina-del-caffe-automatica-dinamica-con-lattecrema-hot.product.812495.html) |
+| Кофемашина Barista Touch | `coffee-2.jpg` | [De’Longhi ECAM290.61.SB](https://www.eponuda.com/espreso-aparati-za-kafu-cene/delonghi-espresso-kafe-aparat-ecam290-61-sb-cena-5693479) |
+| Микроволновая печь Heat 20 | `microwave-2.png` | [Midea AC134AAI](https://cgelectronics.com.np/brand/midea/product/midea-34-ltr-kitchen-appliances-ac134aai) |
 
-The previous Unsplash photographs remain in this folder for any other views that reference them; their original credits are retained below.
-
-| Local file | Photographer | Source |
-| --- | --- | --- |
-| `fridge-1.jpg` | Alex Tyson | [Unsplash photo](https://unsplash.com/photos/a-kitchen-with-a-silver-refrigerator-freezer-next-to-a-stove-top-oven-lxJbsaofPu4) |
-| `fridge-2.jpg` | Lisa Anna | [Unsplash photo](https://unsplash.com/photos/a-refrigerator-in-a-kitchen-next-to-a-window-ZkWMfHPNWpw) |
-| `washer-1.jpg` | Lisa Anna | [Unsplash photo](https://unsplash.com/photos/a-laundry-room-with-a-washer-and-dryer-4YHVdr1JjkE) |
-| `washer-2.jpg` | Lisa Anna | [Unsplash photo](https://unsplash.com/photos/a-laundry-room-with-a-washer-and-dryer-UdeE15v7SZc) |
-| `vacuum-1.jpg` | Dreame Vacuum Cleaner | [Unsplash photo](https://unsplash.com/photos/white-robot-vacuum-cleaner-docked-at-charging-station-D2-AaQrOm1M) |
-| `vacuum-2.jpg` | Dreame Vacuum Cleaner | [Unsplash photo](https://unsplash.com/photos/robot-vacuum-cleaner-on-a-wooden-floor-eSUOY0OImJc) |
-| `coffee-1.jpg` | ONNO | [Unsplash photo](https://unsplash.com/photos/a-coffee-maker-on-a-counter-cm34imipNUU) |
-| `coffee-2.jpg` | Amr Taha | [Unsplash photo](https://unsplash.com/photos/a-coffee-maker-with-a-cup-y6CIWdafYPw) |
-| `microwave-1.jpg` | Steven Ungermann | [Unsplash photo](https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-a-microwave-SytnFBoIOxg) |
+Изображения производителей и магазинов используются как иллюстрации учебного каталога; названия товаров в TechHome демонстрационные и не обозначают точные модели на фото.
