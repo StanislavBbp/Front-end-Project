@@ -5,6 +5,7 @@
 .brand small { color: var(--text-muted); font-size: .72rem; font-weight: 400; }
 .brandIcon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-contrast); font-size: 1rem; font-weight: 800; }
 .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.toggleText { margin-left: 2px; }
 .navLink { padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: .9rem; font-weight: 600; text-decoration: none; }
 .navLink:hover { background: var(--bg-surface-alt); color: var(--text-primary); }
 .themeToggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface-alt); color: var(--text-primary); font-size: .85rem; font-weight: 600; cursor: pointer; }
@@ -12,3 +13,17 @@
 .active { background: var(--accent-soft); color: var(--accent-soft-text); }
 .active:hover { background: var(--accent-soft); color: var(--accent-soft-text); }
 .badge { display: inline-grid; min-width: 20px; height: 20px; margin-left: 6px; padding-inline: 5px; place-items: center; border-radius: 999px; background: var(--accent); color: var(--accent-contrast); font-size: .72rem; font-weight: 800; }
+@media (max-width: 1023px) {
+  .inner { gap: 8px; }
+  .nav { order: 3; width: 100%; }
+}
+@media (max-width: 767px) {
+  .nav { flex-wrap: nowrap; justify-content: space-between; gap: 2px; }
+  .navLink { display: inline-flex; align-items: center; padding: 8px 6px; font-size: .85rem; white-space: nowrap; }
+  .badge { margin-left: 4px; }
+}
+@media (max-width: 479px) {
+  .brand small { display: none; }
+  .themeToggle { padding: 8px 10px; }
+  .toggleText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
