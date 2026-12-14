@@ -1,8 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
+import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './Page.module.css';
 
 export function NotFoundPage() {
   const { pathname } = useLocation();
+  usePageTitle('Страница не найдена');
   return (
     <section className={styles.pageHeading} aria-labelledby="not-found-title">
       <p className={styles.notFoundCode} aria-hidden="true">404</p>

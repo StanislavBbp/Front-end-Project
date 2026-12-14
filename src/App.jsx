@@ -8,8 +8,10 @@ import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { useRouteFocus } from './hooks/useRouteFocus';
 
 function AppLayout() {
+  useRouteFocus();
   return (
     <Layout header={<Header />} footer={<Footer />}>
       <Outlet />

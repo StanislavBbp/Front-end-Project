@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './Page.module.css';
 
 export function HomePage() {
+  usePageTitle('Бытовая техника для дома');
   return (
     <>
       <section className={styles.intro} aria-labelledby="page-title">

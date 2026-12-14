@@ -6,9 +6,11 @@ import { FilterPanel } from '../components/filter/FilterPanel';
 import { ProductList } from '../components/list/ProductList';
 import { ProductCard } from '../components/card/ProductCard';
 import { filterAndSortProducts } from '../utils/catalog';
+import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './Page.module.css';
 
 export function CatalogPage() {
+  usePageTitle('Каталог');
   const { products, status, error, retry } = useProducts();
   const { isFavorite, toggleFavorite } = useFavorites();
   const [query, setQuery] = useState('');
