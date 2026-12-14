@@ -16,3 +16,15 @@ export async function fetchProductById(id, { signal } = {}) {
   }
   return response.json();
 }
+
+export async function sendFeedback(message) {
+  const response = await fetch('/api/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...message, createdAt: new Date().toISOString() }),
+  });
+  if (!response.ok) {
+    throw new Error(`Не удалось отправить сообщение (HTTP ${response.status})`);
+  }
+  return response.json();
+}

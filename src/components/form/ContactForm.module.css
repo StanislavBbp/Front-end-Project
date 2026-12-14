@@ -1,0 +1,18 @@
+.form { display: flex; flex-direction: column; gap: 18px; max-width: 640px; padding: 22px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: var(--shadow-sm); }
+.hint { margin: 0; color: var(--text-muted); font-size: .88rem; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { color: var(--text-secondary); font-size: .9rem; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface-alt); color: var(--text-primary); }
+.field textarea { resize: vertical; min-height: 120px; }
+.field [aria-invalid="true"], .checkboxField [aria-invalid="true"] { border-color: var(--danger); outline-color: var(--danger); }
+.counter { margin: 0; align-self: flex-end; color: var(--text-muted); font-size: .8rem; }
+.checkboxField { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; }
+.checkboxField input { width: 18px; height: 18px; accent-color: var(--accent); }
+.checkboxField .error { grid-column: 1 / -1; }
+.error { margin: 0; color: var(--danger); font-size: .85rem; font-weight: 600; }
+.submitError { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--danger-soft); color: var(--danger); font-weight: 600; }
+.submitButton, .secondaryButton { align-self: flex-start; padding: 11px 20px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-contrast); font-weight: 700; cursor: pointer; }
+.submitButton:disabled { background: var(--bg-surface-alt); color: var(--text-muted); border: 1px solid var(--border-color); cursor: not-allowed; }
+.success { max-width: 640px; padding: 22px; border: 1px solid var(--success); border-radius: var(--radius-md); background: var(--success-soft); }
+.success h2 { margin: 0 0 6px; color: var(--success); }
+.success p { margin: 0 0 16px; color: var(--text-primary); }

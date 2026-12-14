@@ -68,6 +68,12 @@ describe('routing', () => {
     expect(fetch).toHaveBeenCalledWith('/api/products/2', expect.anything());
   });
 
+  it('shows the feedback form on the contacts page', () => {
+    renderApp('/contacts');
+    expect(screen.getByRole('heading', { name: 'Напишите нам' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Отправить' })).toBeDisabled();
+  });
+
   it('marks the current page in the menu', () => {
     renderApp('/catalog');
     const nav = screen.getByRole('navigation', { name: 'Основное меню' });
