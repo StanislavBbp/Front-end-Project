@@ -34,7 +34,7 @@ export function CatalogPage() {
         {status === 'error' && <div className={styles.status} role="alert"><p>{error}</p><button type="button" onClick={retry}>Повторить загрузку</button></div>}
         {status === 'empty' && <p className={styles.status} role="status">Каталог пока пуст.</p>}
         {status === 'success' && (visibleProducts.length
-          ? <ProductList products={visibleProducts} renderCard={(product) => <ProductCard product={product} isFavorite={isFavorite(product.id)} onToggleFavorite={() => toggleFavorite(product.id)} />} />
+          ? <ProductList products={visibleProducts} renderCard={(product) => <ProductCard product={product} isFavorite={isFavorite(product.id)} onToggleFavorite={toggleFavorite} />} />
           : <p className={styles.status} role="status">По вашему запросу ничего не найдено. Измените поиск или категорию.</p>)}
       </section>
     </>
