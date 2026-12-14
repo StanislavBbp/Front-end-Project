@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { ThemeProvider } from '../context/ThemeContext';
 import { FavoritesProvider } from '../context/FavoritesContext';
+import catalogData from '../../db.json';
 
 const products = [
   { id: 1, title: 'Холодильник Nord', category: 'Холодильники', brand: 'Nord', price: '60 000 ₽', rating: '4,8', image: '/fridge.svg', description: 'Тихий и вместительный.' },
@@ -46,6 +47,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe('catalog data', () => {
+  it('contains nine products across the five appliance categories', () => {
+    expect(catalogData.products).toHaveLength(9);
+    expect(new Set(catalogData.products.map(({ category }) => category)).size).toBe(5);
+  });
+});
+
 describe('routing', () => {
   it('shows the navigation menu with links to every section', () => {
     renderApp('/');
@@ -66,6 +74,16 @@ describe('routing', () => {
     await user.click(await screen.findByRole('link', { name: 'Кофемашина Aroma' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Кофемашина Aroma' })).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith('/api/products/2', expect.anything());
+  });
+
+  it('filters the catalog cards when a category is selected', async () => {
+    const user = userEvent.setup();
+    renderApp('/catalog');
+    await screen.findByRole('heading', { name: 'Кофемашина Aroma' });
+    await user.click(screen.getByRole('button', { name: 'Кофемашины' }));
+    expect(screen.getByRole('heading', { name: 'Кофемашина Aroma' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Холодильник Nord' })).not.toBeInTheDocument();
+    expect(screen.getByText('Найдено: 1')).toBeInTheDocument();
   });
 
   it('shows the feedback form on the contacts page', () => {
