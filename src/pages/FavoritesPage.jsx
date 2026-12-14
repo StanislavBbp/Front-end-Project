@@ -30,7 +30,7 @@ export function FavoritesPage() {
         </div>
       )}
       {status === 'success' && favoriteProducts.length > 0 && (
-        <ProductList products={favoriteProducts} renderCard={(product) => <ProductCard product={product} isFavorite onToggleFavorite={() => toggleFavorite(product.id)} />} />
+        <ProductList products={favoriteProducts} renderCard={(product) => <ProductCard product={product} isFavorite onToggleFavorite={toggleFavorite} />} />
       )}
     </>
   );

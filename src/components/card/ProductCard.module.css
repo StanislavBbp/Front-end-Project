@@ -1,6 +1,7 @@
 .card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: var(--shadow-sm); }
-.imageLink { display: block; padding: 12px; background: var(--bg-surface-alt); }
-.image { width: 100%; height: 180px; margin-inline: auto; object-fit: contain; }
+.imageLink { display: grid; min-height: 230px; place-items: center; overflow: hidden; padding: 14px; background: #e9eef2; }
+.image { display: block; width: 100%; height: 202px; margin-inline: auto; object-fit: contain; mix-blend-mode: multiply; transition: transform 180ms ease; }
+.imageLink:hover .image { transform: scale(1.04); }
 .body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 16px; }
 .metaRow, .footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .category { color: var(--accent); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
