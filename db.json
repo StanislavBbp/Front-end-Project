@@ -15,5 +15,6 @@
     { "id": 13, "title": "Микроволновая печь Heat 20", "category": "Микроволновки", "brand": "Heat", "price": "9 990 ₽", "rating": "4,5", "image": "/images/coffee-black.svg", "description": "Быстрый разогрев и простое управление." },
     { "id": 14, "title": "Микроволновая печь Quick Grill", "category": "Микроволновки", "brand": "Quick", "price": "14 990 ₽", "rating": "4,7", "image": "/images/coffee-black.svg", "description": "Режим гриля и автоматические программы." },
     { "id": 15, "title": "Микроволновая печь Compact 17", "category": "Микроволновки", "brand": "Compact", "price": "7 490 ₽", "rating": "4,2", "image": "/images/coffee-black.svg", "description": "Компактный прибор для быстрой кухни." }
-  ]
+  ],
+  "feedback": []
 }
