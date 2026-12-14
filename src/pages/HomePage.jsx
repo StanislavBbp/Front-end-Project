@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Modal } from '../components/modal/Modal';
 import styles from './Page.module.css';
 
 export function HomePage() {
@@ -14,7 +13,10 @@ export function HomePage() {
           <Link className={styles.secondaryLink} to="/contacts">Задать вопрос</Link>
         </div>
       </section>
-      <Modal title="Избранное сохраняется" description="Отмеченные товары доступны на странице «Избранное» и не пропадают после перезагрузки. Тема оформления тоже запоминается." />
+      <aside className={styles.note} aria-labelledby="note-title">
+        <h2 id="note-title">Избранное сохраняется</h2>
+        <p>Отмеченные товары доступны на странице «Избранное» и не пропадают после перезагрузки. Тема оформления тоже запоминается.</p>
+      </aside>
     </>
   );
 }

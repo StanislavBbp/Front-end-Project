@@ -25,11 +25,13 @@ export function FavoritesProvider({ children }) {
       : [...current, productId]));
   }, []);
 
+  const clearFavorites = useCallback(() => setFavoriteIds([]), []);
+
   const isFavorite = useCallback((productId) => favoriteIds.includes(productId), [favoriteIds]);
 
   const value = useMemo(
-    () => ({ favoriteIds, count: favoriteIds.length, toggleFavorite, isFavorite }),
-    [favoriteIds, toggleFavorite, isFavorite],
+    () => ({ favoriteIds, count: favoriteIds.length, toggleFavorite, clearFavorites, isFavorite }),
+    [favoriteIds, toggleFavorite, clearFavorites, isFavorite],
   );
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
 }

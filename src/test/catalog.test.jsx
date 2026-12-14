@@ -85,8 +85,13 @@ describe('reusable components', () => {
     expect(screen.getByRole('button', { name: /добавить .* в избранное/i })).toBeInTheDocument();
   });
 
-  it('renders modal content from props', () => {
-    render(<Modal title="Доставка" description="Завтра" />);
+  it('renders compound modal parts', () => {
+    render(
+      <Modal isOpen onClose={() => {}}>
+        <Modal.Title>Доставка</Modal.Title>
+        <Modal.Body><p>Завтра</p></Modal.Body>
+      </Modal>,
+    );
     expect(screen.getByRole('heading', { name: 'Доставка' })).toBeInTheDocument();
     expect(screen.getByText('Завтра')).toBeInTheDocument();
   });
