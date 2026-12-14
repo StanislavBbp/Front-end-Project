@@ -1,8 +1,10 @@
 import { ContactForm } from '../components/form/ContactForm';
 import { sendFeedback } from '../services/api';
+import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './Page.module.css';
 
 export function ContactsPage() {
+  usePageTitle('Контакты');
   return (
     <>
       <div className={styles.pageHeading}>

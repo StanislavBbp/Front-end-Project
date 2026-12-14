@@ -1,12 +1,14 @@
 import { Link, useParams } from 'react-router-dom';
 import { useProduct } from '../hooks/useProduct';
 import { useFavorites } from '../context/FavoritesContext';
+import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './Page.module.css';
 
 export function ProductDetailsPage() {
   const { id } = useParams();
   const { product, status, error, retry } = useProduct(id);
   const { isFavorite, toggleFavorite } = useFavorites();
+  usePageTitle(status === 'success' ? product.title : status === 'not-found' ? 'Товар не найден' : 'Товар');
 
   return (
     <>

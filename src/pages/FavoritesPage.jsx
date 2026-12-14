@@ -5,9 +5,11 @@ import { useFavorites } from '../context/FavoritesContext';
 import { ProductList } from '../components/list/ProductList';
 import { ProductCard } from '../components/card/ProductCard';
 import { Modal } from '../components/modal/Modal';
+import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './Page.module.css';
 
 export function FavoritesPage() {
+  usePageTitle('Избранное');
   const { products, status, error, retry } = useProducts();
   const { favoriteIds, toggleFavorite, clearFavorites } = useFavorites();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
@@ -33,6 +35,7 @@ export function FavoritesPage() {
       )}
       {status === 'success' && favoriteProducts.length > 0 && (
         <>
+          <h2 className="sr-only">Список избранного</h2>
           <div className={styles.toolbar}>
             <button type="button" className={styles.dangerButton} onClick={() => setIsConfirmOpen(true)}>Очистить избранное</button>
           </div>

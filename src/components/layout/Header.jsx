@@ -17,7 +17,7 @@ export function Header({ brand = 'TechHome', tagline = 'Бытовая техн�
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link className={styles.brand} to="/" aria-label={`${brand} — на главную`}>
+        <Link className={styles.brand} to="/">
           <span className={styles.brandIcon} aria-hidden="true">TH</span>
           <span><strong>{brand}</strong><small>{tagline}</small></span>
         </Link>
@@ -25,7 +25,7 @@ export function Header({ brand = 'TechHome', tagline = 'Бытовая техн�
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={navClass}>
               {item.label}
-              {item.showCount && <span className={styles.badge} aria-label={`, товаров: ${count}`}>{count}</span>}
+              {item.showCount && <><span className={styles.badge} aria-hidden="true">{count}</span><span className="sr-only">, товаров: {count}</span></>}
             </NavLink>
           ))}
         </nav>
