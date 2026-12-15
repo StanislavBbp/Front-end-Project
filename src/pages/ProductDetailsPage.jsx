@@ -35,7 +35,7 @@ export function ProductDetailsPage() {
             </dl>
             <p className={styles.detailsPrice}>{product.price}</p>
             <button type="button" className={styles.favoriteToggle} aria-pressed={isFavorite(product.id)} onClick={() => toggleFavorite(product.id)}>
-              {isFavorite(product.id) ? '♥ In favorites' : '♡ Add to favorites'}
+              <span aria-hidden="true">{isFavorite(product.id) ? '♥ ' : '♡ '}</span>{isFavorite(product.id) ? 'In favorites' : 'Add to favorites'}
             </button>
             {product.specs?.length > 0 && (
               <section className={styles.specs} aria-labelledby="specs-title">

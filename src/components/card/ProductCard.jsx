@@ -10,7 +10,7 @@ function ProductCardView({ product, isFavorite = false, onToggleFavorite }) {
       <div className={styles.body}>
         <div className={styles.metaRow}><span className={styles.category}>{product.category}</span><span className={styles.rating}><span aria-hidden="true">{product.rating ? `★ ${product.rating} (${product.reviews ?? 0})` : 'No ratings'}</span><span className="sr-only">{describeRating(product.rating, product.reviews)}</span></span></div>
         <h3 className={styles.title}><Link className={styles.titleLink} to={`/catalog/${product.id}`}>{product.title}</Link></h3><p className={styles.power}>{product.brand}</p><p className={styles.description}>{product.description}</p>
-        <div className={styles.footer}><span className={styles.price}>{product.price}</span><button type="button" className={styles.favoriteButton} aria-pressed={isFavorite} aria-label={isFavorite ? `Remove ${product.title} from favorites` : `Add ${product.title} to favorites`} onClick={() => onToggleFavorite?.(product.id)}>{isFavorite ? '♥ In favorites' : '♡ Add to favorites'}</button></div>
+        <div className={styles.footer}><span className={styles.price}>{product.price}</span><button type="button" className={styles.favoriteButton} aria-pressed={isFavorite} onClick={() => onToggleFavorite?.(product.id)}><span aria-hidden="true">{isFavorite ? '♥ ' : '♡ '}</span>{isFavorite ? 'In favorites' : 'Add to favorites'}<span className="sr-only">: {product.title}</span></button></div>
       </div>
     </article>
   );
