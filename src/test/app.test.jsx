@@ -9,8 +9,8 @@ import { FavoritesProvider } from '../context/FavoritesContext';
 import catalogData from '../../db.json';
 
 const products = [
-  { id: 1, title: 'Холодильник Nord', category: 'Холодильники', brand: 'Nord', price: '60 000 ₽', rating: '4,8', image: '/fridge.svg', description: 'Тихий и вместительный.' },
-  { id: 2, title: 'Кофемашина Aroma', category: 'Кофемашины', brand: 'Aroma', price: '30 000 ₽', rating: '4,9', image: '/coffee.svg', description: 'Для дома.' },
+  { id: 1, title: 'Nord Refrigerator', category: 'Refrigerators', brand: 'Nord', price: '60,000 ₸', rating: '4.8', image: '/fridge.svg', description: 'Quiet and spacious.' },
+  { id: 2, title: 'Aroma Coffee Machine', category: 'Coffee machines', brand: 'Aroma', price: '30,000 ₸', rating: '4.9', image: '/coffee.svg', description: 'For the home.' },
 ];
 
 function mockApi() {
@@ -57,50 +57,50 @@ describe('catalog data', () => {
 describe('routing', () => {
   it('shows the navigation menu with links to every section', () => {
     renderApp('/');
-    const nav = screen.getByRole('navigation', { name: 'Основное меню' });
-    ['Главная', 'Каталог', 'Избранное', 'Контакты'].forEach((name) => {
+    const nav = screen.getByRole('navigation', { name: 'Main menu' });
+    ['Home', 'Catalog', 'Favorites', 'Contacts'].forEach((name) => {
       expect(within(nav).getByRole('link', { name: new RegExp(`^${name}`) })).toBeInTheDocument();
     });
   });
 
   it('renders the 404 page for an unknown address', () => {
     renderApp('/no-such-page');
-    expect(screen.getByRole('heading', { name: 'Страница не найдена' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   });
 
   it('opens product details by :id from the catalog', async () => {
     const user = userEvent.setup();
     renderApp('/catalog');
-    await user.click(await screen.findByRole('link', { name: 'Кофемашина Aroma' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Кофемашина Aroma' })).toBeInTheDocument();
+    await user.click(await screen.findByRole('link', { name: 'Aroma Coffee Machine' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Aroma Coffee Machine' })).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith('/api/products/2', expect.anything());
   });
 
   it('filters the catalog cards when a category is selected', async () => {
     const user = userEvent.setup();
     renderApp('/catalog');
-    await screen.findByRole('heading', { name: 'Кофемашина Aroma' });
-    await user.click(screen.getByRole('button', { name: 'Кофемашины' }));
-    expect(screen.getByRole('heading', { name: 'Кофемашина Aroma' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Холодильник Nord' })).not.toBeInTheDocument();
-    expect(screen.getByText('Найдено: 1')).toBeInTheDocument();
+    await screen.findByRole('heading', { name: 'Aroma Coffee Machine' });
+    await user.click(screen.getByRole('button', { name: 'Coffee machines' }));
+    expect(screen.getByRole('heading', { name: 'Aroma Coffee Machine' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Nord Refrigerator' })).not.toBeInTheDocument();
+    expect(screen.getByText('Found: 1')).toBeInTheDocument();
   });
 
   it('shows the feedback form on the contacts page', () => {
     renderApp('/contacts');
-    expect(screen.getByRole('heading', { name: 'Напишите нам' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Отправить' })).toBeDisabled();
+    expect(screen.getByRole('heading', { name: 'Write to us' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
   });
 
   it('marks the current page in the menu', () => {
     renderApp('/catalog');
-    const nav = screen.getByRole('navigation', { name: 'Основное меню' });
-    expect(within(nav).getByRole('link', { name: 'Каталог' })).toHaveAttribute('aria-current', 'page');
+    const nav = screen.getByRole('navigation', { name: 'Main menu' });
+    expect(within(nav).getByRole('link', { name: 'Catalog' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('shows a not-found state for a missing product id', async () => {
     renderApp('/catalog/999');
-    expect(await screen.findByRole('heading', { name: 'Товар не найден' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Product not found' })).toBeInTheDocument();
   });
 });
 
@@ -108,12 +108,12 @@ describe('favourites shared across pages', () => {
   it('shares favourites between the catalog, header and favourites page', async () => {
     const user = userEvent.setup();
     renderApp('/catalog');
-    await user.click(await screen.findByRole('button', { name: 'Добавить Холодильник Nord в избранное' }));
-    const nav = screen.getByRole('navigation', { name: 'Основное меню' });
-    const favoritesLink = within(nav).getByRole('link', { name: /избранное/i });
+    await user.click(await screen.findByRole('button', { name: 'Add Nord Refrigerator to favorites' }));
+    const nav = screen.getByRole('navigation', { name: 'Main menu' });
+    const favoritesLink = within(nav).getByRole('link', { name: /favorites/i });
     expect(favoritesLink).toHaveTextContent('1');
     await user.click(favoritesLink);
-    expect(await screen.findByRole('heading', { name: 'Холодильник Nord' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Кофемашина Aroma' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Nord Refrigerator' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Aroma Coffee Machine' })).not.toBeInTheDocument();
   });
 });

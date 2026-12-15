@@ -2,7 +2,7 @@
   "name": "techhome-components",
   "private": true,
   "version": "1.0.0",
-  "description": "TechHome — демонстрация компонентной архитектуры на React 18",
+  "description": "TechHome — a React 18 component architecture demo",
   "type": "module",
   "scripts": {
     "start": "concurrently -k \"npm:server\" \"npm:dev\"",

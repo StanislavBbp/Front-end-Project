@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 let cachedProducts;
 
-// Vercel не запускает json-server, поэтому функции читают тот же db.json напрямую.
+// Vercel does not run json-server, so the functions read the same db.json directly.
 export function getProducts() {
   if (!cachedProducts) {
     const db = JSON.parse(readFileSync(join(process.cwd(), 'db.json'), 'utf-8'));

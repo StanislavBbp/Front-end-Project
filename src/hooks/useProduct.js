@@ -21,7 +21,7 @@ export function useProduct(id) {
         }
       } catch (requestError) {
         if (!controller.signal.aborted) {
-          setError(requestError.message || 'Произошла ошибка при загрузке товара.');
+          setError(requestError.message || 'Something went wrong while loading the product.');
           setStatus('error');
         }
       }

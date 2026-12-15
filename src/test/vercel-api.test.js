@@ -30,10 +30,10 @@ describe('Vercel API functions', () => {
   });
 
   it('accepts valid feedback and rejects incomplete data', () => {
-    const ok = call(postFeedback, { method: 'POST', body: { name: 'Аня', email: 'a@b.kz', topic: 'order', message: 'Где мой заказ?' } });
+    const ok = call(postFeedback, { method: 'POST', body: { name: 'Anya', email: 'a@b.kz', topic: 'order', message: 'Where is my order?' } });
     expect(ok.statusCode).toBe(201);
-    expect(ok.body).toMatchObject({ name: 'Аня' });
-    expect(call(postFeedback, { method: 'POST', body: { name: 'Аня' } }).statusCode).toBe(400);
+    expect(ok.body).toMatchObject({ name: 'Anya' });
+    expect(call(postFeedback, { method: 'POST', body: { name: 'Anya' } }).statusCode).toBe(400);
   });
 
   it('rejects wrong HTTP methods', () => {

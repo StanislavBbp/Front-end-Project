@@ -24,7 +24,7 @@ describe('ThemeContext', () => {
   it('switches the theme, applies it to <html> and saves it', async () => {
     const user = userEvent.setup();
     render(<Header />, { wrapper: Providers });
-    const toggle = screen.getByRole('button', { name: /тёмная тема/i });
+    const toggle = screen.getByRole('button', { name: /dark theme/i });
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -51,6 +51,6 @@ describe('FavoritesContext', () => {
   it('shares the same favourites with every component, e.g. the header counter', () => {
     window.localStorage.setItem('techhome-favorites', JSON.stringify([1, 2]));
     render(<Header />, { wrapper: Providers });
-    expect(screen.getByRole('link', { name: /избранное/i })).toHaveTextContent('2');
+    expect(screen.getByRole('link', { name: /favorites/i })).toHaveTextContent('2');
   });
 });

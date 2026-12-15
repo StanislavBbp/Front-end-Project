@@ -1,8 +1,8 @@
-export function filterAndSortProducts(products, { query = '', category = 'Все категории', sortBy = 'popular' } = {}) {
-  const normalizedQuery = query.trim().toLocaleLowerCase('ru');
+export function filterAndSortProducts(products, { query = '', category = 'All categories', sortBy = 'popular' } = {}) {
+  const normalizedQuery = query.trim().toLocaleLowerCase('en');
   const filtered = products.filter((product) => {
-    const matchesQuery = `${product.title} ${product.brand}`.toLocaleLowerCase('ru').includes(normalizedQuery);
-    const matchesCategory = category === 'Все категории' || product.category === category;
+    const matchesQuery = `${product.title} ${product.brand}`.toLocaleLowerCase('en').includes(normalizedQuery);
+    const matchesCategory = category === 'All categories' || product.category === category;
     return matchesQuery && matchesCategory;
   });
 
@@ -10,7 +10,8 @@ export function filterAndSortProducts(products, { query = '', category = 'Все
     if (sortBy === 'price-asc') return priceValue(first.price) - priceValue(second.price);
     if (sortBy === 'price-desc') return priceValue(second.price) - priceValue(first.price);
     if (sortBy === 'rating') return ratingValue(second.rating) - ratingValue(first.rating);
-    if (sortBy === 'title') return first.title.localeCompare(second.title, 'ru');
+    if (sortBy === 'title') return first.title.localeCompare(second.title, 'en');
+    if (sortBy === 'popular') return (second.reviews ?? 0) - (first.reviews ?? 0);
     return 0;
   });
 }
@@ -20,5 +21,6 @@ function priceValue(price) {
 }
 
 function ratingValue(rating) {
+  if (!rating) return 0;
   return Number(String(rating).replace(',', '.'));
 }
