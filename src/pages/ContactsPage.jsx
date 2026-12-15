@@ -20,10 +20,10 @@ export function ContactsPage() {
         <section className={styles.status} aria-labelledby="contacts-title">
           <h2 id="contacts-title" className={styles.sectionTitle}>Contact details</h2>
           <dl className={styles.contacts}>
-            <dt>Phone</dt><dd><a href="tel:+77270000000">+7 (727) 000-00-00</a></dd>
+            <dt>Phone</dt><dd><a href="tel:88005553535">8 800 555 35 35</a></dd>
             <dt>Email</dt><dd><a href="mailto:support@techhome.example">support@techhome.example</a></dd>
-            <dt>Address</dt><dd>1 Primernaya St., Almaty</dd>
-            <dt>Opening hours</dt><dd>Mon–Fri 9:00–19:00, Sat 10:00–16:00</dd>
+            <dt>Address</dt><dd>Manasa 34/1, Almaty</dd>
+            <dt>Opening hours</dt><dd>Mon–Fri 9:00–19:00<br />Sat 10:00–16:00</dd>
           </dl>
         </section>
       </div>

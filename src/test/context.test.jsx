@@ -24,12 +24,14 @@ describe('ThemeContext', () => {
   it('switches the theme, applies it to <html> and saves it', async () => {
     const user = userEvent.setup();
     render(<Header />, { wrapper: Providers });
-    const toggle = screen.getByRole('button', { name: /dark theme/i });
-    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    const toggle = screen.getByRole('button', { name: 'Dark theme' });
     await user.click(toggle);
-    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle).toHaveAccessibleName('Light theme');
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(window.localStorage.getItem('techhome-theme')).toBe('dark');
+    await user.click(toggle);
+    expect(toggle).toHaveAccessibleName('Dark theme');
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 
   it('throws a clear error outside the provider', () => {
