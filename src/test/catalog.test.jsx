@@ -82,7 +82,7 @@ describe('reusable components', () => {
   it('renders product information and favorite action', () => {
     render(<ProductCard product={products[0]} />, { wrapper: MemoryRouter });
     expect(screen.getByRole('heading', { name: products[0].title })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /add .* to favorites/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /add to favorites: /i })).toBeInTheDocument();
   });
 
   it('renders compound modal parts', () => {
@@ -126,7 +126,7 @@ describe('catalog interactions', () => {
     const user = userEvent.setup();
     const onToggleFavorite = vi.fn();
     render(<ProductCard product={products[0]} onToggleFavorite={onToggleFavorite} />, { wrapper: MemoryRouter });
-    await user.click(screen.getByRole('button', { name: /add .* to favorites/i }));
+    await user.click(screen.getByRole('button', { name: /add to favorites: /i }));
     expect(onToggleFavorite).toHaveBeenCalledOnce();
   });
 });

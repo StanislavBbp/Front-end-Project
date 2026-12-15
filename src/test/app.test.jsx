@@ -108,7 +108,7 @@ describe('favourites shared across pages', () => {
   it('shares favourites between the catalog, header and favourites page', async () => {
     const user = userEvent.setup();
     renderApp('/catalog');
-    await user.click(await screen.findByRole('button', { name: 'Add Nord Refrigerator to favorites' }));
+    await user.click(await screen.findByRole('button', { name: 'Add to favorites: Nord Refrigerator' }));
     const nav = screen.getByRole('navigation', { name: 'Main menu' });
     const favoritesLink = within(nav).getByRole('link', { name: /favorites/i });
     expect(favoritesLink).toHaveTextContent('1');
