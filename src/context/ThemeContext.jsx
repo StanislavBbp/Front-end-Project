@@ -29,6 +29,6 @@ export function ThemeProvider({ children, initialTheme }) {
 // eslint-disable-next-line react-refresh/only-export-components
 export function useTheme() {
   const context = useContext(ThemeContext);
-  if (!context) throw new Error('useTheme должен использоваться внутри ThemeProvider');
+  if (!context) throw new Error('useTheme must be used inside ThemeProvider');
   return context;
 }

@@ -46,7 +46,7 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* main получает фокус программно при смене страницы — рамка вокруг всей страницы не нужна */
+/* main receives focus programmatically on page change, so no outline around the whole page is needed */
 #main-content:focus {
   outline: none;
 }

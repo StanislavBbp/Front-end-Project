@@ -2,93 +2,255 @@
   "products": [
     {
       "id": 1,
-      "title": "Холодильник Nord Frost 340",
-      "category": "Холодильники",
-      "brand": "Nord",
-      "price": "64 990 ₽",
-      "rating": "4,8",
-      "image": "/images/fridge-1.jpg",
-      "description": "Вместительная модель с удобной системой хранения."
+      "title": "Toshiba GR-RB500WE-PMJ(06) Refrigerator",
+      "category": "Refrigerators",
+      "brand": "Toshiba",
+      "price": "324,990 ₸",
+      "rating": "4.9",
+      "reviews": 10,
+      "image": "/images/fridge-toshiba-gr-rb500we.jpg",
+      "description": "Two-door refrigerator with electronic controls and No Frost, 388 L usable capacity.",
+      "specs": [
+        {
+          "label": "Refrigerator type",
+          "value": "Two-door"
+        },
+        {
+          "label": "Total usable capacity, L",
+          "value": "388"
+        },
+        {
+          "label": "Control type",
+          "value": "Electronic"
+        },
+        {
+          "label": "Fridge defrost system",
+          "value": "No Frost"
+        }
+      ]
     },
     {
       "id": 2,
-      "title": "Холодильник Polar Twin 420",
-      "category": "Холодильники",
-      "brand": "Polar",
-      "price": "89 990 ₽",
-      "rating": "4,7",
-      "image": "/images/fridge-2.webp",
-      "description": "Большой семейный холодильник с тихим компрессором."
+      "title": "Indesit DS 4180 W Two-Door Refrigerator",
+      "category": "Refrigerators",
+      "brand": "Indesit",
+      "price": "174,990 ₸",
+      "rating": "4.8",
+      "reviews": 40,
+      "image": "/images/fridge-indesit-ds4180w.jpg",
+      "description": "Two-door refrigerator with electromechanical controls and drip defrost, 310 L usable capacity.",
+      "specs": [
+        {
+          "label": "Refrigerator type",
+          "value": "Two-door"
+        },
+        {
+          "label": "Total usable capacity, L",
+          "value": "310"
+        },
+        {
+          "label": "Control type",
+          "value": "Electromechanical"
+        },
+        {
+          "label": "Fridge defrost system",
+          "value": "Drip"
+        }
+      ]
     },
     {
       "id": 3,
-      "title": "Стиральная машина Aqua 7",
-      "category": "Стиральные машины",
-      "brand": "Aqua",
-      "price": "42 490 ₽",
-      "rating": "4,7",
-      "image": "/images/washer-1.png",
-      "description": "Компактная техника для повседневного использования."
+      "title": "LG F2Y1NS3W Washing Machine",
+      "category": "Washing machines",
+      "brand": "LG",
+      "price": "174,990 ₸",
+      "rating": "4.8",
+      "reviews": 86,
+      "image": "/images/washer-lg-f2y1ns3w.jpg",
+      "description": "Washing machine with an inverter motor: up to 6 kg load, spin speed up to 1200 rpm.",
+      "specs": [
+        {
+          "label": "Washing machine type",
+          "value": "Standard"
+        },
+        {
+          "label": "Maximum load, kg",
+          "value": "6"
+        },
+        {
+          "label": "Maximum spin speed, rpm",
+          "value": "1200"
+        },
+        {
+          "label": "Motor type",
+          "value": "Inverter"
+        }
+      ]
     },
     {
       "id": 4,
-      "title": "Стиральная машина Clean Pro 9",
-      "category": "Стиральные машины",
-      "brand": "Clean",
-      "price": "58 990 ₽",
-      "rating": "4,9",
-      "image": "/images/washer-2.jpg",
-      "description": "Тихая стирка и вместительный барабан."
+      "title": "LG F2V5PS2S Washing Machine",
+      "category": "Washing machines",
+      "brand": "LG",
+      "price": "279,990 ₸",
+      "rating": "4.8",
+      "reviews": 81,
+      "image": "/images/washer-lg-f2v5ps2s.jpg",
+      "description": "Washing machine with an inverter motor: up to 8 kg load, spin speed up to 1200 rpm.",
+      "specs": [
+        {
+          "label": "Washing machine type",
+          "value": "Standard"
+        },
+        {
+          "label": "Maximum load, kg",
+          "value": "8"
+        },
+        {
+          "label": "Maximum spin speed, rpm",
+          "value": "1200"
+        },
+        {
+          "label": "Motor type",
+          "value": "Inverter"
+        },
+        {
+          "label": "Dimensions (H × W × D), cm",
+          "value": "85 × 60 × 47.5"
+        }
+      ]
     },
     {
       "id": 5,
-      "title": "Робот-пылесос Cyclone X",
-      "category": "Пылесосы",
-      "brand": "Cyclone",
-      "price": "29 990 ₽",
-      "rating": "4,6",
-      "image": "/images/vacuum-1.png",
-      "description": "Автоматическая уборка и станция самоочистки."
+      "title": "Deerma DX-700 Stick Vacuum Cleaner",
+      "category": "Vacuum cleaners",
+      "brand": "Deerma",
+      "price": "17,990 ₸",
+      "rating": "4.8",
+      "reviews": 127,
+      "image": "/images/vacuum-deerma-dx700.jpg",
+      "description": "Stick vacuum cleaner for dry cleaning with a 0.8 L dust container.",
+      "specs": [
+        {
+          "label": "Vacuum cleaner type",
+          "value": "Stick"
+        },
+        {
+          "label": "Cleaning type",
+          "value": "Dry"
+        },
+        {
+          "label": "Dust collector",
+          "value": "Container"
+        },
+        {
+          "label": "Dust container capacity, L",
+          "value": "0.8"
+        }
+      ]
     },
     {
       "id": 6,
-      "title": "Робот-пылесос CleanAir Home",
-      "category": "Пылесосы",
-      "brand": "CleanAir",
-      "price": "34 990 ₽",
-      "rating": "4,8",
-      "image": "/images/vacuum-2.png",
-      "description": "Умная уборка для чистоты каждый день."
+      "title": "LG VC-83209UHA Vacuum Cleaner",
+      "category": "Vacuum cleaners",
+      "brand": "LG",
+      "price": "94,990 ₸",
+      "rating": "4.7",
+      "reviews": 82,
+      "image": "/images/vacuum-lg-vc83209uha.jpg",
+      "description": "Bagless vacuum cleaner for dry cleaning with a 1.2 L dust container.",
+      "specs": [
+        {
+          "label": "Vacuum cleaner type",
+          "value": "Bagless"
+        },
+        {
+          "label": "Cleaning type",
+          "value": "Dry"
+        },
+        {
+          "label": "Dust collector",
+          "value": "Container"
+        },
+        {
+          "label": "Dust container capacity, L",
+          "value": "1.2"
+        },
+        {
+          "label": "Color",
+          "value": "Red"
+        }
+      ]
     },
     {
       "id": 7,
-      "title": "Кофемашина Aroma One",
-      "category": "Кофемашины",
-      "brand": "Aroma",
-      "price": "31 990 ₽",
-      "rating": "4,9",
-      "image": "/images/coffee-1.jpg",
-      "description": "Кофемашина для приготовления напитков дома."
+      "title": "Delonghi ECAM-330.80.BXB-1 Coffee Machine",
+      "category": "Coffee machines",
+      "brand": "Delonghi",
+      "price": "349,990 ₸",
+      "rating": null,
+      "reviews": 0,
+      "image": "/images/coffee-delonghi-ecam330.jpg",
+      "description": "Coffee machine for whole beans: 15 bar pressure, 1450 W power, 1.8 L water tank.",
+      "specs": [
+        {
+          "label": "Coffee type",
+          "value": "Whole bean"
+        },
+        {
+          "label": "Water tank capacity, L",
+          "value": "1.8"
+        },
+        {
+          "label": "Power, W",
+          "value": "1450"
+        },
+        {
+          "label": "Pressure, bar",
+          "value": "15"
+        }
+      ]
     },
     {
       "id": 8,
-      "title": "Кофемашина Barista Touch",
-      "category": "Кофемашины",
-      "brand": "Barista",
-      "price": "48 990 ₽",
-      "rating": "4,8",
-      "image": "/images/coffee-2.jpg",
-      "description": "Эспрессо одним касанием и настраиваемая крепость."
+      "title": "Delonghi EXAM-440.55.G Coffee Machine",
+      "category": "Coffee machines",
+      "brand": "Delonghi",
+      "price": "479,990 ₸",
+      "rating": "5",
+      "reviews": 6,
+      "image": "/images/coffee-delonghi-exam440.jpg",
+      "description": "Automatic Delonghi coffee machine with a milk container.",
+      "specs": []
     },
     {
       "id": 9,
-      "title": "Микроволновая печь Heat 20",
-      "category": "Микроволновки",
-      "brand": "Heat",
-      "price": "9 990 ₽",
-      "rating": "4,5",
-      "image": "/images/microwave-2.png",
-      "description": "Быстрый разогрев и простое управление."
+      "title": "Toshiba MW3-EM20PE(BK) Microwave Oven",
+      "category": "Microwaves",
+      "brand": "Toshiba",
+      "price": "34,990 ₸",
+      "rating": "4.8",
+      "reviews": 146,
+      "image": "/images/microwave-toshiba-mw3em20pe.jpg",
+      "description": "20 L solo microwave oven with electronic controls and a display.",
+      "specs": [
+        {
+          "label": "Type",
+          "value": "Solo"
+        },
+        {
+          "label": "Capacity, L",
+          "value": "20"
+        },
+        {
+          "label": "Control type",
+          "value": "Electronic"
+        },
+        {
+          "label": "Display",
+          "value": "Yes"
+        }
+      ]
     }
   ],
   "feedback": []

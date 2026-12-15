@@ -4,15 +4,15 @@ import styles from './Page.module.css';
 
 export function NotFoundPage() {
   const { pathname } = useLocation();
-  usePageTitle('Страница не найдена');
+  usePageTitle('Page not found');
   return (
     <section className={styles.pageHeading} aria-labelledby="not-found-title">
       <p className={styles.notFoundCode} aria-hidden="true">404</p>
-      <h1 id="not-found-title">Страница не найдена</h1>
-      <p>Адреса <code>{pathname}</code> на сайте нет. Проверьте ссылку или вернитесь на главную.</p>
+      <h1 id="not-found-title">Page not found</h1>
+      <p>There is no page at <code>{pathname}</code>. Check the link or go back to the home page.</p>
       <div className={styles.actions}>
-        <Link className={styles.primaryLink} to="/">На главную</Link>
-        <Link className={styles.secondaryLink} to="/catalog">В каталог</Link>
+        <Link className={styles.primaryLink} to="/">Home page</Link>
+        <Link className={styles.secondaryLink} to="/catalog">Catalog</Link>
       </div>
     </section>
   );

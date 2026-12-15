@@ -6,7 +6,7 @@ export function ThemeToggle() {
   const isDark = theme === 'dark';
   return (
     <button type="button" className={styles.themeToggle} onClick={toggleTheme} aria-pressed={isDark}>
-      <span aria-hidden="true">{isDark ? '☾' : '☀'}</span><span className={styles.toggleText}>Тёмная тема</span>
+      <span aria-hidden="true">{isDark ? '☾' : '☀'}</span><span className={styles.toggleText}>Dark theme</span>
     </button>
   );
 }

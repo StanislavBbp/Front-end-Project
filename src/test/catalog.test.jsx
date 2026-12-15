@@ -13,8 +13,8 @@ import { useDebounce } from '../hooks/useDebounce';
 import { useProducts } from '../hooks/useProducts';
 
 const products = [
-  { id: 1, title: 'Холодильник Nord', category: 'Холодильники', brand: 'Nord', price: '60 000 ₽', rating: '4,8', image: '/fridge.svg', description: 'Тихий и вместительный.' },
-  { id: 2, title: 'Кофемашина Aroma', category: 'Кофемашины', brand: 'Aroma', price: '30 000 ₽', rating: '4,9', image: '/coffee.svg', description: 'Для дома.' },
+  { id: 1, title: 'Nord Refrigerator', category: 'Refrigerators', brand: 'Nord', price: '60,000 ₸', rating: '4.8', image: '/fridge.svg', description: 'Quiet and spacious.' },
+  { id: 2, title: 'Aroma Coffee Machine', category: 'Coffee machines', brand: 'Aroma', price: '30,000 ₸', rating: '4.9', image: '/coffee.svg', description: 'For the home.' },
 ];
 
 afterEach(cleanup);
@@ -25,7 +25,7 @@ describe('filterAndSortProducts', () => {
   });
 
   it('filters products by category', () => {
-    expect(filterAndSortProducts(products, { category: 'Кофемашины' })).toEqual([products[1]]);
+    expect(filterAndSortProducts(products, { category: 'Coffee machines' })).toEqual([products[1]]);
   });
 
   it('sorts prices ascending', () => {
@@ -82,23 +82,23 @@ describe('reusable components', () => {
   it('renders product information and favorite action', () => {
     render(<ProductCard product={products[0]} />, { wrapper: MemoryRouter });
     expect(screen.getByRole('heading', { name: products[0].title })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /добавить .* в избранное/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /add .* to favorites/i })).toBeInTheDocument();
   });
 
   it('renders compound modal parts', () => {
     render(
       <Modal isOpen onClose={() => {}}>
-        <Modal.Title>Доставка</Modal.Title>
-        <Modal.Body><p>Завтра</p></Modal.Body>
+        <Modal.Title>Delivery</Modal.Title>
+        <Modal.Body><p>Tomorrow</p></Modal.Body>
       </Modal>,
     );
-    expect(screen.getByRole('heading', { name: 'Доставка' })).toBeInTheDocument();
-    expect(screen.getByText('Завтра')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Delivery' })).toBeInTheDocument();
+    expect(screen.getByText('Tomorrow')).toBeInTheDocument();
   });
 
   it('renders the sorting control', () => {
     render(<FilterPanel />);
-    expect(screen.getByRole('combobox', { name: 'Сортировка' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toBeInTheDocument();
   });
 });
 
@@ -110,23 +110,23 @@ describe('catalog interactions', () => {
       return <FilterPanel query={query} onQueryChange={setQuery} />;
     }
     render(<SearchHarness />);
-    const input = screen.getByRole('searchbox', { name: 'Поиск товаров' });
-    await user.type(input, 'кофе');
-    expect(input).toHaveValue('кофе');
+    const input = screen.getByRole('searchbox', { name: 'Search products' });
+    await user.type(input, 'coffee');
+    expect(input).toHaveValue('coffee');
   });
 
   it('selects a category when its filter is clicked', () => {
     const onCategoryChange = vi.fn();
-    render(<FilterPanel categories={['Холодильники']} onCategoryChange={onCategoryChange} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Холодильники' }));
-    expect(onCategoryChange).toHaveBeenCalledWith('Холодильники');
+    render(<FilterPanel categories={['Refrigerators']} onCategoryChange={onCategoryChange} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Refrigerators' }));
+    expect(onCategoryChange).toHaveBeenCalledWith('Refrigerators');
   });
 
   it('calls the favorite handler when a product is added to favorites', async () => {
     const user = userEvent.setup();
     const onToggleFavorite = vi.fn();
     render(<ProductCard product={products[0]} onToggleFavorite={onToggleFavorite} />, { wrapper: MemoryRouter });
-    await user.click(screen.getByRole('button', { name: /добавить .* в избранное/i }));
+    await user.click(screen.getByRole('button', { name: /add .* to favorites/i }));
     expect(onToggleFavorite).toHaveBeenCalledOnce();
   });
 });

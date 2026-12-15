@@ -8,7 +8,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 function useModalContext(partName) {
   const context = useContext(ModalContext);
-  if (!context) throw new Error(`Modal.${partName} должен использоваться внутри <Modal>`);
+  if (!context) throw new Error(`Modal.${partName} must be used inside <Modal>`);
   return context;
 }
 
@@ -95,7 +95,7 @@ function ModalActions({ children }) {
   return <div className={styles.actions}>{children}</div>;
 }
 
-function ModalClose({ children = 'Закрыть' }) {
+function ModalClose({ children = 'Close' }) {
   const { onClose } = useModalContext('Close');
   return <button type="button" className={styles.secondaryButton} onClick={onClose}>{children}</button>;
 }

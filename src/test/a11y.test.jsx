@@ -8,7 +8,7 @@ import { ThemeProvider } from '../context/ThemeContext';
 import { FavoritesProvider } from '../context/FavoritesContext';
 
 const products = [
-  { id: 1, title: 'Холодильник Nord', category: 'Холодильники', brand: 'Nord', price: '60 000 ₽', rating: '4,8', image: '/fridge.svg', description: 'Тихий.' },
+  { id: 1, title: 'Nord Refrigerator', category: 'Refrigerators', brand: 'Nord', price: '60,000 ₸', rating: '4.8', image: '/fridge.svg', description: 'Quiet.' },
 ];
 
 function renderApp(path = '/') {
@@ -39,7 +39,7 @@ describe('accessibility (F12)', () => {
     const user = userEvent.setup();
     renderApp('/');
     await user.tab();
-    const skipLink = screen.getByRole('link', { name: 'Перейти к содержимому' });
+    const skipLink = screen.getByRole('link', { name: 'Skip to content' });
     expect(skipLink).toHaveFocus();
     expect(skipLink).toHaveAttribute('href', '#main-content');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
@@ -48,7 +48,7 @@ describe('accessibility (F12)', () => {
   it('uses landmarks: header, navigation, main and footer', () => {
     renderApp('/');
     expect(screen.getByRole('banner')).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Основное меню' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Main menu' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
@@ -56,10 +56,10 @@ describe('accessibility (F12)', () => {
   it('moves focus to the main content and updates the title after navigation', async () => {
     const user = userEvent.setup();
     renderApp('/');
-    expect(document.title).toBe('Бытовая техника для дома — TechHome');
-    await user.click(screen.getByRole('link', { name: 'Контакты' }));
+    expect(document.title).toBe('Home appliances — TechHome');
+    await user.click(screen.getByRole('link', { name: 'Contacts' }));
     expect(screen.getByRole('main')).toHaveFocus();
-    expect(document.title).toBe('Контакты — TechHome');
+    expect(document.title).toBe('Contacts — TechHome');
   });
 
   it('keeps focus where it is on the first page load', () => {
@@ -70,16 +70,16 @@ describe('accessibility (F12)', () => {
   it('announces the favourites count as text, not only as a badge', () => {
     window.localStorage.setItem('techhome-favorites', JSON.stringify([1, 2]));
     renderApp('/');
-    const nav = screen.getByRole('navigation', { name: 'Основное меню' });
-    expect(within(nav).getByRole('link', { name: /Избранное.*товаров: 2/ })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: 'Main menu' });
+    expect(within(nav).getByRole('link', { name: /Favorites.*items: 2/ })).toBeInTheDocument();
   });
 
   it('gives product images alt text and keeps heading levels in order', async () => {
     window.localStorage.setItem('techhome-favorites', JSON.stringify([1]));
     renderApp('/favorites');
-    expect(await screen.findByRole('img', { name: 'Холодильник Nord' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Избранные товары' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Список избранного' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Холодильник Nord' })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Nord Refrigerator' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Favorite products' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Favorites list' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Nord Refrigerator' })).toBeInTheDocument();
   });
 });

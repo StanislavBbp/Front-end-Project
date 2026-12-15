@@ -34,7 +34,7 @@ export function ContactForm({ onSubmit }) {
       await onSubmit({ ...values, name: values.name.trim(), email: values.email.trim(), message: values.message.trim() });
       setStatus('success');
     } catch (error) {
-      setSubmitError(error.message || 'Не удалось отправить сообщение.');
+      setSubmitError(error.message || 'Could not send the message.');
       setStatus('idle');
     }
   };
@@ -48,9 +48,9 @@ export function ContactForm({ onSubmit }) {
   if (status === 'success') {
     return (
       <div className={styles.success} role="status">
-        <h2>Спасибо, {values.name.trim()}!</h2>
-        <p>Сообщение отправлено. Мы ответим на {values.email.trim()} в течение рабочего дня.</p>
-        <button type="button" className={styles.secondaryButton} onClick={resetForm}>Отправить ещё одно сообщение</button>
+        <h2>Thank you, {values.name.trim()}!</h2>
+        <p>Your message has been sent. We will reply to {values.email.trim()} within one business day.</p>
+        <button type="button" className={styles.secondaryButton} onClick={resetForm}>Send another message</button>
       </div>
     );
   }
@@ -60,10 +60,10 @@ export function ContactForm({ onSubmit }) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate aria-describedby="form-hint">
-      <p id="form-hint" className={styles.hint}>Все поля обязательны. Кнопка станет активной, когда форма будет заполнена без ошибок.</p>
+      <p id="form-hint" className={styles.hint}>All fields are required. The button becomes active once the form is filled in without errors.</p>
 
       <div className={styles.field}>
-        <label htmlFor="name">Имя</label>
+        <label htmlFor="name">Name</label>
         <input id="name" name="name" type="text" autoComplete="name" value={values.name} onChange={handleChange} onBlur={handleBlur} aria-invalid={Boolean(fieldError('name'))} aria-describedby={describedBy('name')} />
         {fieldError('name') && <p id="name-error" className={styles.error}>{fieldError('name')}</p>}
       </div>
@@ -75,16 +75,16 @@ export function ContactForm({ onSubmit }) {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="topic">Тема обращения</label>
+        <label htmlFor="topic">Subject</label>
         <select id="topic" name="topic" value={values.topic} onChange={handleChange} onBlur={handleBlur} aria-invalid={Boolean(fieldError('topic'))} aria-describedby={describedBy('topic')}>
-          <option value="">Выберите тему</option>
+          <option value="">Choose a subject</option>
           {TOPICS.map((topic) => <option key={topic.value} value={topic.value}>{topic.label}</option>)}
         </select>
         {fieldError('topic') && <p id="topic-error" className={styles.error}>{fieldError('topic')}</p>}
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="message">Сообщение</label>
+        <label htmlFor="message">Message</label>
         <textarea id="message" name="message" rows={5} value={values.message} onChange={handleChange} onBlur={handleBlur} aria-invalid={Boolean(fieldError('message'))} aria-describedby={describedBy('message', 'message-counter')} />
         <p id="message-counter" className={styles.counter}>{values.message.trim().length} / {MESSAGE_MAX_LENGTH}</p>
         {fieldError('message') && <p id="message-error" className={styles.error}>{fieldError('message')}</p>}
@@ -92,14 +92,14 @@ export function ContactForm({ onSubmit }) {
 
       <div className={styles.checkboxField}>
         <input id="agree" name="agree" type="checkbox" checked={values.agree} onChange={handleChange} onBlur={handleBlur} aria-invalid={Boolean(fieldError('agree'))} aria-describedby={describedBy('agree')} />
-        <label htmlFor="agree">Согласен на обработку персональных данных</label>
+        <label htmlFor="agree">I agree to the processing of my personal data</label>
         {fieldError('agree') && <p id="agree-error" className={styles.error}>{fieldError('agree')}</p>}
       </div>
 
       {submitError && <p className={styles.submitError} role="alert">{submitError}</p>}
 
       <button type="submit" className={styles.submitButton} disabled={!isValid || isSubmitting}>
-        {isSubmitting ? 'Отправляем…' : 'Отправить'}
+        {isSubmitting ? 'Sending…' : 'Send'}
       </button>
     </form>
   );

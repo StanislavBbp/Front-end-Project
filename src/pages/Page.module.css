@@ -42,3 +42,9 @@
 .toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
 .dangerButton { padding: 10px 16px; border: 1px solid var(--danger); border-radius: var(--radius-sm); background: var(--danger-soft); color: var(--danger); font-weight: 700; cursor: pointer; }
 @media (max-width: 479px) { .contacts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .contacts dd { margin-bottom: 10px; } .details { padding: 16px; } .toolbar { justify-content: stretch; } .toolbar button { width: 100%; } }
+.specs { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-subtle); }
+.specs h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.specs dl { display: block; margin: 0; }
+.specRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--border-subtle); }
+.specRow dt { min-width: 0; color: var(--text-muted); }
+.specRow dd { margin: 0; color: var(--text-primary); font-weight: 600; text-align: right; }
